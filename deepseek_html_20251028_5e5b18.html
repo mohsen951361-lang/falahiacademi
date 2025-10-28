@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آموزشگاه مهندس فلاحی - دوره‌های تخصصی هوش مصنوعی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset و تنظیمات پایه */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a237e;
+            --secondary: #ff6f00;
+            --accent: #00acc1;
+            --light: #f5f5f5;
+            --dark: #333;
+            --success: #4caf50;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* هدر و ناوبری */
+        header {
+            background: linear-gradient(135deg, var(--primary), #283593);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            font-size: 2.2rem;
+            margin-left: 10px;
+            color: var(--secondary);
+        }
+        
+        .logo-text h1 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-right: 15px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 4px;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        nav ul li a.active {
+            color: var(--secondary);
+        }
+        
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 15px;
+            width: 20px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* بخش هیرو */
+        .hero {
+            background: linear-gradient(rgba(26, 35, 126, 0.85), rgba(26, 35, 126, 0.9)), url('https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.3);
+            border: 2px solid var(--secondary);
+        }
+        
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 111, 0, 0.4);
+        }
+        
+        .cta-button.secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            margin-right: 15px;
+        }
+        
+        .cta-button.secondary:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        /* بخش‌های اصلی */
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        /* دوره‌ها */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .course-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .course-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+        
+        .course-img {
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .course-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(26, 35, 126, 0.7), rgba(0, 172, 193, 0.7));
+        }
+        
+        .course-img i {
+            z-index: 1;
+        }
+        
+        .course-content {
+            padding: 25px;
+        }
+        
+        .course-content h3 {
+            margin-bottom: 12px;
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+        
+        .course-content p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        
+        .course-meta span {
+            display: flex;
+            align-items: center;
+        }
+        
+        .course-meta i {
+            margin-left: 5px;
+            color: var(--accent);
+        }
+        
+        .enroll-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .enroll-btn:hover {
+            background: linear-gradient(to right, var(--accent), var(--primary));
+            box-shadow: 0 5px 15px rgba(0, 172, 193, 0.3);
+        }
+        
+        /* اساتید */
+        .instructors-section {
+            background-color: #f9f9f9;
+        }
+        
+        .instructors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .instructor-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .instructor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .instructor-img {
+            height: 220px;
+            background: linear-gradient(45deg, #e3f2fd, #f3e5f5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 4.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .instructor-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+        
+        .instructor-info {
+            padding: 25px 20px;
+        }
+        
+        .instructor-info h3 {
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+        
+        .instructor-info .title {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        
+        .instructor-info p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+        
+        .instructor-social {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .instructor-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+            color: var(--primary);
+            transition: all 0.3s;
+        }
+        
+        .instructor-social a:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* مزایا */
+        .features-section {
+            background: linear-gradient(135deg, var(--primary), #283593);
+            color: white;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .feature-card p {
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+        
+        /* فرم ثبت‌نام */
+        .registration-section {
+            background-color: #f0f4f8;
+        }
+        
+        .registration-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .registration-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .registration-info h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .registration-info ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .registration-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .registration-info i {
+            color: var(--success);
+            margin-left: 10px;
+            margin-top: 5px;
+            font-size: 1.2rem;
+        }
+        
+        .registration-form {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 172, 193, 0.2);
+            outline: none;
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(26, 35, 126, 0.2);
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(to right, var(--accent), var(--primary));
+            box-shadow: 0 6px 20px rgba(26, 35, 126, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        /* فوتر */
+        footer {
+            background: linear-gradient(135deg, #1a1a1a, #333);
+            color: white;
+            padding: 4rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        .footer-column p {
+            opacity: 0.8;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+            transform: translateX(-5px);
+        }
+        
+        .footer-column ul li i {
+            margin-left: 8px;
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* ریسپانسیو */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .mobile-nav {
+                position: fixed;
+                top: 0;
+                right: -300px;
+                width: 300px;
+                height: 100vh;
+                background: var(--primary);
+                padding: 80px 30px 30px;
+                transition: all 0.3s;
+                z-index: 999;
+            }
+            
+            .mobile-nav.active {
+                right: 0;
+            }
+            
+            .mobile-nav ul {
+                list-style: none;
+            }
+            
+            .mobile-nav ul li {
+                margin-bottom: 20px;
+            }
+            
+            .mobile-nav ul li a {
+                color: white;
+                text-decoration: none;
+                font-size: 1.1rem;
+                display: block;
+                padding: 10px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .close-menu {
+                position: absolute;
+                top: 20px;
+                left: 20px;
+                color: white;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 4rem 0;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .cta-button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo-text h1 {
+                font-size: 1.3rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.7rem;
+            }
+            
+            .registration-form {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- هدر -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap logo-icon"></i>
+                    <div class="logo-text">
+                        <h1>آموزشگاه مهندس فلاحی</h1>
+                        <p>تخصصی‌ترین مرکز آموزش هوش مصنوعی</p>
+                    </div>
+                </div>
+                
+                <nav class="desktop-nav">
+                    <ul>
+                        <li><a href="#home" class="active">خانه</a></li>
+                        <li><a href="#courses">دوره‌ها</a></li>
+                        <li><a href="#instructors">اساتید</a></li>
+                        <li><a href="#features">مزایا</a></li>
+                        <li><a href="#registration">ثبت‌نام</a></li>
+                        <li><a href="#contact">تماس با ما</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="mobile-menu" id="mobileMenu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- منوی موبایل -->
+    <nav class="mobile-nav" id="mobileNav">
+        <div class="close-menu" id="closeMenu">
+            <i class="fas fa-times"></i>
+        </div>
+        <ul>
+            <li><a href="#home">خانه</a></li>
+            <li><a href="#courses">دوره‌ها</a></li>
+            <li><a href="#instructors">اساتید</a></li>
+            <li><a href="#features">مزایا</a></li>
+            <li><a href="#registration">ثبت‌نام</a></li>
+            <li><a href="#contact">تماس با ما</a></li>
+        </ul>
+    </nav>
+
+    <!-- بخش هیرو -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>آینده را با هوش مصنوعی بسازید</h2>
+                <p>با بهترین اساتید و به‌روزترین متدهای آموزشی، در آموزشگاه مهندس فلاحی به متخصص هوش مصنوعی تبدیل شوید</p>
+                <div class="hero-buttons">
+                    <a href="#registration" class="cta-button">ثبت‌نام در دوره‌ها</a>
+                    <a href="#courses" class="cta-button secondary">مشاهده دوره‌ها</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- دوره‌ها -->
+    <section id="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>دوره‌های تخصصی هوش مصنوعی</h2>
+                <p>برترین دوره‌های آموزشی با محوریت کاربردهای عملی و پروژه‌محور</p>
+            </div>
+            
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-badge">پرفروش</div>
+                    <div class="course-img">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>هوش مصنوعی مقدماتی</h3>
+                        <p>آشنایی با مفاهیم پایه هوش مصنوعی، تاریخچه و کاربردهای آن در صنایع مختلف - مناسب برای شروع یادگیری</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 40 ساعت</span>
+                            <span><i class="far fa-user"></i> مقدماتی</span>
+                            <span><i class="fas fa-tags"></i> 1,200,000 تومان</span>
+                        </div>
+                        <button class="enroll-btn" data-course="هوش مصنوعی مقدماتی">ثبت‌نام در دوره</button>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-badge">جدید</div>
+                    <div class="course-img">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>شبکه‌های عصبی عمیق</h3>
+                        <p>آموزش کامل شبکه‌های عصبی کانولوشنی، بازگشتی و معماری‌های پیشرفته - پیاده‌سازی پروژه‌های واقعی</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 60 ساعت</span>
+                            <span><i class="far fa-user"></i> پیشرفته</span>
+                            <span><i class="fas fa-tags"></i> 2,500,000 تومان</span>
+                        </div>
+                        <button class="enroll-btn" data-course="شبکه‌های عصبی عمیق">ثبت‌نام در دوره</button>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-img">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>یادگیری ماشین</h3>
+                        <p>پیاده‌سازی الگوریتم‌های یادگیری ماشین با پایتون و کتابخانه‌های معتبر - تحلیل داده‌های واقعی</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 50 ساعت</span>
+                            <span><i class="far fa-user"></i> متوسط</span>
+                            <span><i class="fas fa-tags"></i> 1,800,000 تومان</span>
+                        </div>
+                        <button class="enroll-btn" data-course="یادگیری ماشین">ثبت‌نام در دوره</button>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-img">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>پردازش زبان طبیعی</h3>
+                        <p>آموزش تکنیک‌های پردازش متن، مدل‌های زبانی و کاربردهای NLP - ساخت چت‌بات و تحلیل احساسات</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 45 ساعت</span>
+                            <span><i class="far fa-user"></i> متوسط</span>
+                            <span><i class="fas fa-tags"></i> 2,000,000 تومان</span>
+                        </div>
+                        <button class="enroll-btn" data-course="پردازش زبان طبیعی">ثبت‌نام در دوره</button>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-badge">پرطرفدار</div>
+                    <div class="course-img">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>بینایی کامپیوتر</h3>
+                        <p>پردازش و تحلیل تصاویر دیجیتال - تشخیص اشیا، طبقه‌بندی تصاویر و بینایی ماشین برای صنعت</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 55 ساعت</span>
+                            <span><i class="far fa-user"></i> پیشرفته</span>
+                            <span><i class="fas fa-tags"></i> 2,300,000 تومان</span>
+                        </div>
+                        <button class="enroll-btn" data-course="بینایی کامپیوتر">ثبت‌نام در دوره</button>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-img">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>پروژه‌محور هوش مصنوعی</h3>
+                        <p>اجرای پروژه‌های واقعی از صفر تا صد - آماده‌سازی برای بازار کار و استارت‌آپ‌های هوش مصنوعی</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 70 ساعت</span>
+                            <span><i class="far fa-user"></i> حرفه‌ای</span>
+                            <span><i class="fas fa-tags"></i> 3,000,000 تومان</span>
+                        </div>
+                        <button class="enroll-btn" data-course="پروژه‌محور هوش مصنوعی">ثبت‌نام در دوره</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- اساتید -->
+    <section class="instructors-section" id="instructors">
+        <div class="container">
+            <div class="section-title">
+                <h2>با بهترین اساتید آشنا شوید</h2>
+                <p>اساتید مجرب و فعال در صنعت با سال‌ها تجربه تدریس و اجرای پروژه‌های واقعی</p>
+            </div>
+            
+            <div class="instructors-grid">
+                <div class="instructor-card">
+                    <div class="instructor-img">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="instructor-info">
+                        <h3>دکتر امیر فلاحی</h3>
+                        <div class="title">مؤسس و مدیر آموزشگاه</div>
+                        <p>دکترای هوش مصنوعی از دانشگاه شریف با ۱۲ سال سابقه تدریس و مدیریت پروژه‌های بزرگ صنعتی در حوزه AI</p>
+                        <div class="instructor-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="instructor-card">
+                    <div class="instructor-img">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="instructor-info">
+                        <h3>دکتر مریم محمدی</h3>
+                        <div class="title">متخصص یادگیری عمیق</div>
+                        <p>پست‌دکترای بینایی کامپیوتر از دانشگاه MIT و مؤلف ۳ کتاب مرجع در حوزه شبکه‌های عصبی عمیق</p>
+                        <div class="instructor-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-google-scholar"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="instructor-card">
+                    <div class="instructor-img">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="instructor-info">
+                        <h3>مهندس رضا کریمی</h3>
+                        <div class="title">متخصص پردازش زبان طبیعی</div>
+                        <p>کارشناسی ارشد NLP از دانشگاه تهران و توسعه‌دهنده چندین چت‌بات پیشرفته برای شرکت‌های بزرگ</p>
+                        <div class="instructor-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="instructor-card">
+                    <div class="instructor-img">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="instructor-info">
+                        <h3>دکتر سارا احمدی</h3>
+                        <div class="title">متخصص داده‌کاوی</div>
+                        <p>دکترای علوم داده از دانشگاه امیرکبیر و مشاور ارشد چندین استارت‌آپ موفق در حوزه هوش مصنوعی</p>
+                        <div class="instructor-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-researchgate"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- مزایا -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>چرا آموزشگاه مهندس فلاحی؟</h2>
+                <p>مزایای منحصربفردی که ما را از دیگران متمایز می‌کند</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>اساتید مجرب</h3>
+                    <p>بهره‌گیری از اساتید با سابقه اجرای پروژه‌های واقعی در صنعت و تدریس در دانشگاه‌های برتر</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>آموزش پروژه‌محور</h3>
+                    <p>تمرکز بر اجرای پروژه‌های واقعی از صفر تا صد برای آماده‌سازی دانشجویان برای بازار کار</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>پشتیبانی شغلی</h3>
+                    <p>همکاری با شرکت‌های معتبر برای معرفی دانشجویان مستعد به بازار کار و استارت‌آپ‌ها</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>گواهینامه معتبر</h3>
+                    <p>اعطای گواهینامه‌های معتبر مورد تأیید صنعت و ارائه رزومه حرفه‌ای به فارغ‌التحصیلان</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>جامعه حرفه‌ای</h3>
+                    <p>عضویت در جامعه فارغ‌التحصیلان و دسترسی به شبکه‌ای از متخصصان هوش مصنوعی</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>ضمانت بازگشت وجه</h3>
+                    <p>در صورت عدم رضایت از دوره تا دو جلسه اول، امکان بازگشت کامل شهریه وجود دارد</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ثبت‌نام -->
+    <section class="registration-section" id="registration">
+        <div class="container">
+            <div class="section-title">
+                <h2>ثبت‌نام در دوره‌ها</h2>
+                <p>فرم زیر را پر کنید تا کارشناسان ما با شما تماس بگیرند</p>
+            </div>
+            
+            <div class="registration-container">
+                <div class="registration-info">
+                    <h3>راهنمای ثبت‌نام</h3>
+                    <ul>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>پس از ثبت فرم، کارشناسان ما در کمتر از ۲۴ ساعت با شما تماس خواهند گرفت</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>مشاوره رایگان برای انتخاب مناسب‌ترین دوره با توجه به زمینه و اهداف شما</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>امکان پرداخت اقساطی شهریه برای تمامی دوره‌ها</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>دسترسی به محتوای رایگان آموزشی قبل از شروع دوره</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>جلسه معارفه رایگان با اساتید دوره</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="contact-info">
+                        <p><strong>تلفن تماس:</strong> ۰۲۱-۱۲۳۴۵۶۷۸</p>
+                        <p><strong>ایمیل:</strong> info@fallahi-academy.ir</p>
+                        <p><strong>آدرس:</strong> تهران، خیابان ولیعصر، پلاک ۱۰۰</p>
+                    </div>
+                </div>
+                
+                <div class="registration-form">
+                    <form id="registrationForm">
+                        <div class="form-group">
+                            <label for="fullName">نام و نام خانوادگی *</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">ایمیل *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">شماره تماس *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="course">انتخاب دوره *</label>
+                            <select id="course" name="course" required>
+                                <option value="">لطفا یک دوره را انتخاب کنید</option>
+                                <option value="هوش مصنوعی مقدماتی">هوش مصنوعی مقدماتی</option>
+                                <option value="شبکه‌های عصبی عمیق">شبکه‌های عصبی عمیق</option>
+                                <option value="یادگیری ماشین">یادگیری ماشین</option>
+                                <option value="پردازش زبان طبیعی">پردازش زبان طبیعی</option>
+                                <option value="بینایی کامپیوتر">بینایی کامپیوتر</option>
+                                <option value="پروژه‌محور هوش مصنوعی">پروژه‌محور هوش مصنوعی</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="education">مدرک تحصیلی</label>
+                            <select id="education" name="education">
+                                <option value="">انتخاب کنید</option>
+                                <option value="دیپلم">دیپلم</option>
+                                <option value="کاردانی">کاردانی</option>
+                                <option value="کارشناسی">کارشناسی</option>
+                                <option value="کارشناسی ارشد">کارشناسی ارشد</option>
+                                <option value="دکتری">دکتری</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">توضیحات (اختیاری)</label>
+                            <textarea id="message" name="message" placeholder="سوابق آموزشی، سوالات یا درخواست‌های خاص..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">ثبت درخواست و دریافت مشاوره رایگان</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>درباره آموزشگاه</h3>
+                    <p>آموزشگاه مهندس فلاحی با بیش از ۱۰ سال سابقه در زمینه آموزش تخصصی هوش مصنوعی و علوم داده، مفتخر است که با بهره‌گیری از اساتید مجرب، دوره‌های آموزشی با کیفیت جهانی ارائه می‌دهد.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>لینک‌های سریع</h3>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-left"></i> خانه</a></li>
+                        <li><a href="#courses"><i class="fas fa-chevron-left"></i> دوره‌ها</a></li>
+                        <li><a href="#instructors"><i class="fas fa-chevron-left"></i> اساتید</a></li>
+                        <li><a href="#features"><i class="fas fa-chevron-left"></i> مزایا</a></li>
+                        <li><a href="#registration"><i class="fas fa-chevron-left"></i> ثبت‌نام</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>دوره‌های محبوب</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> هوش مصنوعی مقدماتی</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> شبکه‌های عصبی عمیق</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> یادگیری ماشین</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> پردازش زبان طبیعی</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> بینایی کامپیوتر</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>تماس با ما</h3>
+                    <ul>
+                        <li><a href="tel:+982112345678"><i class="fas fa-phone"></i> ۰۲۱-۱۲۳۴۵۶۷۸</a></li>
+                        <li><a href="mailto:info@fallahi-academy.ir"><i class="fas fa-envelope"></i> info@fallahi-academy.ir</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> تهران، خیابان ولیعصر، پلاک ۱۰۰</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> ساعت کاری: ۸:۰۰ تا ۱۶:۰۰</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>کلیه حقوق این وبسایت متعلق به آموزشگاه مهندس فلاحی می‌باشد. © ۱۴۰۲</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // مدیریت منوی موبایل
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileNav = document.getElementById('mobileNav');
+        const closeMenu = document.getElementById('closeMenu');
+        
+        mobileMenu.addEventListener('click', () => {
+            mobileNav.classList.add('active');
+        });
+        
+        closeMenu.addEventListener('click', () => {
+            mobileNav.classList.remove('active');
+        });
+        
+        // بستن منو با کلیک خارج از آن
+        document.addEventListener('click', (e) => {
+            if (!mobileNav.contains(e.target) && !mobileMenu.contains(e.target)) {
+                mobileNav.classList.remove('active');
+            }
+        });
+        
+        // مدیریت دکمه‌های ثبت‌نام در دوره‌ها
+        document.querySelectorAll('.enroll-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const courseTitle = this.getAttribute('data-course');
+                document.getElementById('course').value = courseTitle;
+                
+                window.scrollTo({
+                    top: document.getElementById('registration').offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // فوکوس روی فیلد نام
+                document.getElementById('fullName').focus();
+            });
+        });
+        
+        // اسکرول نرم برای لینک‌های داخلی
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // بستن منوی موبایل در صورت باز بودن
+                    mobileNav.classList.remove('active');
+                }
+            });
+        });
+        
+        // مدیریت فرم ثبت‌نام
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // در اینجا می‌توان اطلاعات فرم را به سرور ارسال کرد
+            alert('درخواست شما با موفقیت ثبت شد. کارشناسان ما در کمتر از ۲۴ ساعت با شما تماس خواهند گرفت.');
+            this.reset();
+        });
+        
+        // تغییر استایل هدر هنگام اسکرول
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
